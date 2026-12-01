@@ -681,14 +681,14 @@ Colibri.UI.Window = class extends Colibri.UI.Component {
      * @type {Boolean}
      */
     get hasTitle() {
-        return this._titleContainer.css('display') === 'block';
+        return this._titleContainer.css('display') === 'flex';
     }
     /**
      * Is window has title
      * @type {Boolean}
      */
     set hasTitle(value) {
-        this._titleContainer.css('display', value ? 'block' : 'none');
+        this._titleContainer.css('display', value ? 'flex' : 'none');
     }
 
     /**
