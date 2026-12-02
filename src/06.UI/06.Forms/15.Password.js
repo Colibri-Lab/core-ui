@@ -195,6 +195,9 @@ Colibri.UI.Forms.Password = class extends Colibri.UI.Forms.Field {
                     this.name + '_tip', tipData.contains ? this : document.body,
                     tipData.orientation ? tipData.orientation : [Colibri.UI.ToolTip.RT, Colibri.UI.ToolTip.LT]
                 );
+                // The tip contains the generate-password link, so it must stay clickable
+                // even though a permanent ToolTip disables pointer events by default.
+                this._passwordTip.AddClass('app-password-tip-component');
             }
 
             if (tipData.className) {
