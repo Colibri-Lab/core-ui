@@ -213,11 +213,12 @@ Colibri.UI.Selector = class extends Colibri.UI.Component {
     __inputKeyDown(event, args) {
 
         // , 'Space'
-        if (['Escape', 'ArrowUp', 'ArrowDown', 'Enter', 'NumpadEnter', 'Space'].indexOf(args.domEvent.code) !== -1) {
+        if (['Escape', 'ArrowUp', 'ArrowDown', 'Enter', 'NumpadEnter'].indexOf(args.domEvent.code) !== -1) {
 
-            if(args.domEvent.code === 'Space') {
-                this.__thisFilled(event, Object.assign(args, { search: true }));
-            } else if (args.domEvent.code === 'Escape') {
+            // if(args.domEvent.code === 'Space') {
+            //     this.__thisFilled(event, Object.assign(args, { search: true }));
+            // } else 
+            if (args.domEvent.code === 'Escape') {
                 this._hidePopup();
             }
             else if (args.domEvent.code === 'Space') {
