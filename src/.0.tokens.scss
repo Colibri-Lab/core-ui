@@ -907,15 +907,14 @@ $colibri-theme-tokens: (
     "checkbox-border": (
         type: "color",
         group: "components/checkbox",
-        light: "#d4d4d4",
-        dark: "#3a455c",
+        light: "var(--color-border-strong)",
+        dark: "#4b5873",
         desc: (ru: "Граница флажка", en: "Checkbox border"),
     ),
     "checkbox-checked-bg": (
         type: "color",
         group: "components/checkbox",
-        light: "#2196f3",
-        dark: "#3aa8ff",
+        light: "var(--color-accent)",
         desc: (ru: "Фон отмеченного флажка", en: "Checked checkbox background"),
     ),
     "checkbox-mark-color": (
@@ -933,8 +932,7 @@ $colibri-theme-tokens: (
     "checkbox-label-color": (
         type: "color",
         group: "components/checkbox",
-        light: "#888888",
-        dark: "#8a93a6",
+        light: "var(--color-text)",
         desc: (ru: "Цвет подписи флажка", en: "Checkbox label color"),
     ),
     "radio-checked-bg": (
@@ -1938,6 +1936,60 @@ $colibri-theme-tokens: (
         group: "components/feedback",
         light: "var(--color-accent)",
         desc: (ru: "Заполнение прогресса", en: "Progress fill"),
+    ),
+    "informer-bg": (
+        type: "color",
+        group: "components/informer",
+        light: "var(--color-surface)",
+        desc: (ru: "Фон информера", en: "Informer background"),
+    ),
+    "informer-border": (
+        type: "color",
+        group: "components/informer",
+        light: "var(--color-border)",
+        desc: (ru: "Граница информера", en: "Informer border"),
+    ),
+    "informer-color": (
+        type: "color",
+        group: "components/informer",
+        light: "var(--color-text)",
+        desc: (ru: "Текст информера", en: "Informer text"),
+    ),
+    "informer-icon-color": (
+        type: "color",
+        group: "components/informer",
+        light: "var(--color-accent)",
+        desc: (ru: "Иконка процесса в информере", en: "Informer progress icon"),
+    ),
+    "informer-icon-complete-color": (
+        type: "color",
+        group: "components/informer",
+        light: "var(--color-success)",
+        desc: (ru: "Иконка завершения в информере", en: "Informer complete icon"),
+    ),
+    "informer-link-color": (
+        type: "color",
+        group: "components/informer",
+        light: "var(--color-accent)",
+        desc: (ru: "Ссылка в информере", en: "Informer link"),
+    ),
+    "informer-close-color": (
+        type: "color",
+        group: "components/informer",
+        light: "var(--color-text-muted)",
+        desc: (ru: "Кнопка закрытия информера", en: "Informer close button"),
+    ),
+    "informer-radius": (
+        type: "size",
+        group: "components/informer",
+        light: "var(--radius-md)",
+        desc: (ru: "Скругление информера", en: "Informer radius"),
+    ),
+    "informer-shadow": (
+        type: "shadow",
+        group: "components/informer",
+        light: "var(--shadow-2)",
+        desc: (ru: "Тень информера", en: "Informer shadow"),
     ),
     "loading-overlay": (
         type: "color",

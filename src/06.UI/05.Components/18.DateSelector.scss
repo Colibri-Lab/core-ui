@@ -29,6 +29,7 @@
     [data-object-name="icon"] {
         width: 20px;
         height: 20px;
+        @include icon-tint(var(--input-icon));
         svg {
             width: 20px;
             height: 20px;
@@ -77,6 +78,7 @@
 
 .app-date-selector-popup-component {
     background-color: var(--calendar-bg);
+    color: var(--color-text);
     box-shadow: var(--calendar-shadow);
     position: absolute;
     padding: 15px;
@@ -157,6 +159,7 @@
     }
 
     .calendar__dropdown-pickerheader {
+        @include icon-tint(var(--input-icon));
         table {
             width: 100%;
         }

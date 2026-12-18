@@ -27,8 +27,10 @@
     }
 
     [data-object-name="icon"] {
+        margin-inline-start: var(--space-3);
         width: 20px;
         height: 20px;
+        @include icon-tint(var(--input-icon));
         svg {
             width: 20px;
             height: 20px;

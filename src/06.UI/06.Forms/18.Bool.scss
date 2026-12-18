@@ -28,6 +28,7 @@
             position: relative;
             &:before {
                 background: var(--checkbox-checked-bg);
+                border-color: var(--checkbox-checked-bg);
             }
             &:after {
                 content: "";

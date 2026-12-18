@@ -65,6 +65,10 @@
         }
     }
 
+    &:not(.ui-disabled):not([readonly]):not(.-checked):hover .app-component-icon {
+        border-color: var(--color-accent);
+    }
+
     &.app-component-shown {
         display: flex;
         align-items: center;

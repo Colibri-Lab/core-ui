@@ -34,8 +34,9 @@
                     vertical-align: middle;
                     display: inline-block;
 
-                    background: var(--field-bg);
-                    border: var(--border-width) solid var(--field-border);
+                    background: var(--checkbox-bg);
+                    border: var(--border-width) solid var(--checkbox-border);
+                    transition: border var(--duration-fast) var(--easing-standard);
                     box-sizing: border-box;
                     border-radius: 30px;
                     margin-right: 10px;

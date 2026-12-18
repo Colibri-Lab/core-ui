@@ -21,6 +21,10 @@
             border: 0px;
             border-radius: 0px;
 
+            &:focus-within {
+                box-shadow: none;
+            }
+
             input[type=text],input[type=date] {
                 padding: 0px 5px;
                 line-height: 14px;
@@ -39,8 +43,8 @@
             
     }
 
-    
-    &.-focused input {
-        box-shadow: var(--field-shadow-focus);
+    &.-opened [data-object-name$="-container"],
+    [data-object-name$="-container"]:focus-within {
+        @include focus-ring();
     }
 }
