@@ -54,6 +54,12 @@
         font-size: 14px;
         line-height: 20px;        
         outline: none;
+        // The selector container draws the hover and focus state; the nested input must not repeat it.
+        &:hover,
+        &:focus-within {
+            border-color: transparent;
+            box-shadow: none;
+        }
         input {
             padding: 0;
         }
