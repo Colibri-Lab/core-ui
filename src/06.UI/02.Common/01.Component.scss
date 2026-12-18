@@ -7,6 +7,7 @@
     user-select: none;
 
     line-height: 100%;
+    outline: none;
     * {
         line-height: 100%;
     }
@@ -39,9 +40,10 @@
         }
     }
 
-    &:focus,
-    &.-focused {
-        box-shadow: $focus-shadow;
+    // Only input/selection controls show focus; they draw it themselves.
+    *:not(input):not(textarea):not(select):not([contenteditable]):focus,
+    *:not(input):not(textarea):not(select):not([contenteditable]):focus-visible {
+        outline: none;
     }
    
     @include custom-scroll(
@@ -118,4 +120,16 @@
     height: 100%;
     background: transparent;
     cursor: default;
+}
+// Selection controls without an own focus style keep the shared focus ring.
+.app-component-checkbox,
+.app-component-radio,
+.app-togglebox-component,
+.app-component-switcher,
+.app-chooser-component,
+.app-color-component {
+    &:focus-visible,
+    *:focus-visible {
+        box-shadow: $focus-shadow;
+    }
 }
