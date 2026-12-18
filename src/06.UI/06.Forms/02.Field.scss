@@ -100,6 +100,7 @@
         cursor: pointer;
         width: 15px;
         height: 15px;
+        @include icon-current-color();
         svg {
             width: 15px;
             height: 15px;
