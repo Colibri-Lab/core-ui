@@ -3,8 +3,8 @@
 
 
 	[data-object-name$="-content"] > [data-object-name$="-container"] {
-		background: #ffffff;
-		border-radius: 3px;
+		background: var(--field-bg);
+		border-radius: var(--field-radius);
 		overflow: hidden;
 		flex-direction: row;
 		width: 100%;
@@ -32,17 +32,17 @@
 			input {
 				width: 100%;
 				background-color: transparent;
-				border: 1px solid #d9dce3;
+				border: var(--border-width) solid var(--field-border);
 				padding: 5px 12px;
 				font-style: normal;
 				font-weight: normal;
 				font-size: 14px;
 				line-height: 20px;
 				outline: none;
-				color: #000000;
+				color: var(--field-color);
 				&:-internal-autofill-selected {
 					background-color: transparent !important;
-					color: #000000 !important;
+					color: var(--field-color) !important;
 					appearance: auto !important;
 				}
 			}
@@ -59,7 +59,7 @@
 	}
 	
 	&.-focused input {
-        box-shadow: inset 0px 0px 3px #0095ff;
+        box-shadow: var(--field-shadow-focus);
     }
 
 }

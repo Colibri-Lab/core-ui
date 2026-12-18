@@ -9,7 +9,7 @@
     top: 0px;
     left: 0px;
 
-    background: rgba(0, 0, 0, .2);
+    background: var(--loading-overlay);
 
     &.app-component-shown {
         display: flex;
@@ -18,7 +18,7 @@
     svg {
         animation: 2s linear 0s infinite normal rotateInfiniteAnimation;
         path {
-            fill: #ffffff;
+            fill: var(--loading-color);
         }
     }
 

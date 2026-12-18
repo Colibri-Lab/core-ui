@@ -10,9 +10,9 @@
 
         padding: 0px 8px 0px 5px;
 
-        background: #ffffff;
-        border: 1px solid #d9dce3;
-        border-radius: 3px;
+        background: var(--field-bg);
+        border: var(--border-width) solid var(--field-border);
+        border-radius: var(--field-radius);
     
         .app-date-selector-component {
             flex: 0 0 calc(51% - 20px);
@@ -41,6 +41,6 @@
 
     
     &.-focused input {
-        box-shadow: inset 0px 0px 3px #0095ff;
+        box-shadow: var(--field-shadow-focus);
     }
 }

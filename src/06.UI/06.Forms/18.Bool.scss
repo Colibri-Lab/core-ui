@@ -17,9 +17,9 @@
                 display: block;
                 width: 18px;
                 height: 18px;
-                background: #FFFFFF;
-                border: 1px solid #C4C8D4;
-                border-radius: 2px;
+                background: var(--checkbox-bg);
+                border: var(--border-width) solid var(--checkbox-border);
+                border-radius: var(--checkbox-radius);
                 margin-right: 8px;
             }
         }
@@ -27,14 +27,14 @@
         input:checked + label {
             position: relative;
             &:before {
-                background: #0095FF;
+                background: var(--checkbox-checked-bg);
             }
             &:after {
                 content: "";
                 display: block;
                 width: 5px;
                 height: 9px;
-                border: solid white;
+                border: solid var(--checkbox-mark-color);
                 border-width: 0 2px 2px 0;
                 -webkit-transform: rotate(45deg);
                 -ms-transform: rotate(45deg);

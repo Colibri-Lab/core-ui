@@ -1,73 +1,76 @@
 .app-notices-component {
-
     position: fixed;
-    right: 20px;
-    top: 20px;
-
+    right: 16px;
+    top: 16px;
     width: 384px;
+
     @include respond-to(600px) {
-        width: calc(100% - 20px);
-        right: 10px;
+        width: calc(100% - 32px);
+        right: 16px;
     }
 
     .app-component-list {
-        padding: 0px 20px;
-        
         overflow: hidden;
         overflow-y: auto;
-        max-height: calc(100vh - 20px);
-        & {
-            @include respond-to(600px) {
-                padding: 0px 0px;
-            }
-        }
+        max-height: calc(100vh - 32px);
+        max-height: calc(100dvh - 32px);
+        padding: 0;
     }
 
     .app-component-list-group > div {
-        padding: 0px;
+        padding: 0;
     }
 
     .app-component-list-group {
         .app-component-list-item:not(.disable-default) {
-
-            transition: all .3s;
-
+            transition: margin 0.3s, opacity 0.3s, background-color 0.2s, box-shadow 0.2s;
             position: relative;
-    
             width: 100%;
-            margin-bottom: 20px;
+            margin-bottom: var(--notice-stack-gap);
             margin-left: 100%;
-            
-            border-bottom: 0px;
-    
-            box-shadow: 0px 1px 4px rgba(44, 48, 59, 0.3), 0px 4px 12px rgba(44, 48, 59, 0.35);
-            border-radius: 3px;
-    
-            padding: 16px;
+            border: var(--border-width) solid var(--color-border);
+            border-left: 3px solid var(--notice-neutral-accent);
+            box-shadow: var(--notice-shadow);
+            border-radius: var(--notice-radius);
+            padding: var(--notice-padding);
+            padding-right: calc(var(--notice-close-size) + 8px);
             font-style: normal;
             font-weight: normal;
-            font-size: 14px;
+            font-size: var(--font-size-sm);
             line-height: 140%;
-            color: #ffffff;
-            padding-right: 50px;
+            color: var(--notice-color);
+            background: var(--notice-bg);
             opacity: 0;
-            
-            & {                
-                @include respond-to(600px) {
-                    margin-left: unset;
-                    margin-top: -100%;
-                }
+
+            @include respond-to(600px) {
+                margin-left: unset;
+                margin-top: -100%;
             }
-    
+
             .app-notice-icon-component {
                 position: absolute;
-                right: 10px;
-                top: 10px;
+                top: 8px;
+                right: 8px;
+                display: flex;
+                width: var(--notice-close-size);
+                height: var(--notice-close-size);
+                align-items: center;
+                justify-content: center;
+                border-radius: var(--radius-sm);
+                background: transparent;
+                cursor: pointer;
+                transition: background-color 0.2s;
+
+                &:hover {
+                    background: var(--notice-close-hover-bg);
+                }
+
                 svg {
                     width: 16px;
                     height: 16px;
+
                     path {
-                        fill: #ffffff;
+                        fill: var(--notice-close-color);
                     }
                 }
             }
@@ -76,73 +79,41 @@
                 position: relative;
                 opacity: 1;
                 margin-left: 0px;
-                
-                background: white;
-                color: black;
-                &:hover, &.app-component-selected {
-                    background: white;
-                }
-
-                & {
-                    @include respond-to(600px) {
-                        margin-left: unset;
-                        margin-top: 0px;
-                    }
-                }
-        
             }
-    
+
             &.app-notice-success-component {
                 position: relative;
                 opacity: 1;
                 margin-left: 0px;
-                background: #00B333;
-                &:hover, &.app-component-selected {
-                    background: #00B333;
-                }
-                & {
-                    @include respond-to(600px) {
-                        margin-left: unset;
-                        margin-top: 0px;
-                    }
-                }
+                border-left-color: var(--notice-success);
+                background: var(--notice-success-bg);
             }
-    
+
             &.app-notice-error-component {
                 position: relative;
                 opacity: 1;
-                background: #ED3545;
                 margin-left: 0px;
-                &:hover, &.app-component-selected {
-                    background: #ED3545;
-                }
-                & {
-                    @include respond-to(600px) {
-                        margin-left: unset;
-                        margin-top: 0px;
-                    }
-                }
+                border-left-color: var(--notice-error);
+                background: var(--notice-error-bg);
             }
-    
+
             &.app-notice-warning-component {
                 position: relative;
-                margin-left: 0px;
                 opacity: 1;
-                background: #FF6A00;
-                &:hover, &.app-component-selected {
-                    background: #FF6A00;
-                }
-                & {
-                    @include respond-to(600px) {
-                        margin-left: unset;
-                        margin-top: 0px;
-                    }
+                margin-left: 0px;
+                border-left-color: var(--notice-warning);
+                background: var(--notice-warning-bg);
+            }
+
+            &.app-notice-white-component,
+            &.app-notice-success-component,
+            &.app-notice-error-component,
+            &.app-notice-warning-component {
+                @include respond-to(600px) {
+                    margin-left: unset;
+                    margin-top: 0;
                 }
             }
-    
         }
     }
-
-    
-
 }

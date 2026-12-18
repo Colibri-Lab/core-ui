@@ -1,12 +1,3 @@
 .app-error-button-component {
-    background: #ED3545;
-    color: white;
-    .app-component-textspan {
-        color: white;
-    }
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    border-radius: 3px;
-    svg {
-        fill: white;
-    }
+    @include button-variant(var(--button-danger-bg));
 }

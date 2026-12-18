@@ -8,7 +8,7 @@
     top: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.4);
+    background: var(--window-overlay);
     overflow: auto;
 
     contain: strict;
@@ -26,9 +26,11 @@
     .app-component-window-container {
         margin-top: 60px;
         margin-bottom: 60px;
-        background-color: #FFFFFF;
-        box-shadow: 0px 0px 20px rgba(0, 0, 0, .3);
-        border-radius: 10px;
+        background-color: var(--window-bg);
+        color: var(--window-color);
+        box-shadow: var(--window-shadow);
+        border: var(--border-width) solid var(--window-border);
+        border-radius: var(--window-radius);
         position: absolute;
 
         & {
@@ -69,20 +71,20 @@
         position: sticky;
         top: 0;
         z-index: 10;
-        color: #2f323a;
-        font-size: 22px;
-        background-color: white;
+        color: var(--window-title-color);
+        font-size: var(--window-title-size);
+        background-color: var(--window-header-bg);
         height: 60px;
         line-height: 60px;
         padding: 0 30px;
-        border-bottom: 1px solid #e0e3ea;
+        border-bottom: var(--border-width) solid var(--window-border);
         font-weight: 600;
         display: flex;
         align-items: center;
         justify-content: space-between;
         overflow: hidden;
-        border-top-left-radius: 10px;
-        border-top-right-radius: 10px;
+        border-top-left-radius: var(--window-radius);
+        border-top-right-radius: var(--window-radius);
 
         &:empty {
             display: none;
@@ -127,12 +129,12 @@
         position: sticky;
         bottom: 0;
         z-index: 10;
-        background-color: #F6F7F9;
+        background-color: var(--window-footer-bg);
         padding: 10px 30px;
         display: flex;
         overflow: hidden;
-        border-bottom-left-radius: 10px;
-        border-bottom-right-radius: 10px;
+        border-bottom-left-radius: var(--window-radius);
+        border-bottom-right-radius: var(--window-radius);
 
         &:empty {
             display: none;
@@ -165,8 +167,8 @@
             height: 12px;
 
             path {
-                stroke: #14151A;
-                fill: #14151A;
+                stroke: var(--window-title-color);
+                fill: var(--window-title-color);
             }
         }
     }
@@ -188,8 +190,8 @@
         left: unset;
         top: unset;
         background: transparent;
-        box-shadow: 0px 0px 20px rgba(0, 0, 0, .3);
-        border-radius: 10px;
+        box-shadow: var(--window-shadow);
+        border-radius: var(--window-radius);
 
         transition: all .2s;
 

@@ -55,11 +55,11 @@
         @media screen and (-webkit-min-device-pixel-ratio:0) { 
             & {
                 -webkit-background-clip: text;
-                background-color: rgba(0,0,0,0);
+                background-color: transparent;
                 transition: background-color .3s;
             }
             &.-scrolling {
-                background-color: rgba(0,0,0,0.18);  
+                background-color: var(--scrollbar-thumb);
             }
             
             &::-webkit-scrollbar-track {
@@ -83,7 +83,7 @@
 
         &.-selected {
             .app-component-icon {
-                background: #4CB5FF;
+                background: var(--color-accent-soft);
             }
         }
         
@@ -96,10 +96,10 @@
                 display: block;
             }
             &:hover {
-                background: #4CB5FF;
+                background: var(--color-accent-soft);
                 svg {
                     circle {
-                        fill: #ffffff;
+                        fill: var(--color-accent-contrast);
                     }
                 }
             }

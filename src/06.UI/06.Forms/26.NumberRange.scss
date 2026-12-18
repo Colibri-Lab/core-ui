@@ -7,9 +7,9 @@
         flex-wrap: nowrap;
         gap: 10px;
 
-        background: #FFFFFF;
-        border: 1px solid #D9DCE3;
-        border-radius: 3px;
+        background: var(--field-bg);
+        border: var(--border-width) solid var(--field-border);
+        border-radius: var(--field-radius);
         overflow: hidden;
     
         input {
@@ -27,6 +27,6 @@
 
     
     &.-focused input {
-        box-shadow: inset 0px 0px 3px #0095ff;
+        box-shadow: var(--field-shadow-focus);
     }
 }

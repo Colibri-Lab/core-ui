@@ -10,17 +10,18 @@
     }
 
     .app-component-icon {
-        width: 17px;
-        height: 17px;
-        border: 1px solid #D4D4D4;
-        background-color: transparent;
-        border-radius: 2px;
+        width: var(--checkbox-size);
+        height: var(--checkbox-size);
+        border: var(--border-width) solid var(--checkbox-border);
+        background-color: var(--checkbox-bg);
+        border-radius: var(--checkbox-radius);
         outline: none;
+        transition: background-color var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard);
 
         svg {
             display: block;
-            height: 15px;
-            width: 13px;
+            height: calc(var(--checkbox-size) - 2px);
+            width: calc(var(--checkbox-size) - 4px);
 
             path {
                 fill: transparent;
@@ -31,6 +32,7 @@
 
     .app-component-textspan {
         margin-left: 5px;
+        color: var(--checkbox-label-color);
     }
 
     &.-checked {
@@ -39,12 +41,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: #2196f3;
-            border: 1px solid #2196f3;
+            background-color: var(--checkbox-checked-bg);
+            border-color: var(--checkbox-checked-bg);
 
             svg {
                 path {
-                    fill: #ffffff;
+                    fill: var(--checkbox-mark-color);
                 }
             }
             
@@ -53,11 +55,11 @@
         &.-third-state {
             [data-object-name$="-icon"] svg {
                 display: block;
-                height: 15px;
-                width: 13px;
+                height: calc(var(--checkbox-size) - 2px);
+                width: calc(var(--checkbox-size) - 4px);
 
                 path {
-                    fill: #FFFFFF;
+                    fill: var(--checkbox-mark-color);
                 }
             }
         }
@@ -70,10 +72,10 @@
 
     &.ui-disabled {
         .app-component-icon {
-            background: #F5F6FA;
+            background: var(--checkbox-bg-disabled);
         }
         .app-component-textspan {
-            color: #888888;
+            color: var(--color-text-disabled);
         }
     }
 

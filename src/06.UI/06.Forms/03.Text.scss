@@ -2,25 +2,33 @@
 
     [data-object-name$="-content"] > [data-object-name$="-container"] {
 
-        background: #FFFFFF;
-        border: 1px solid #D9DCE3;
-        border-radius: 3px;
+        background: var(--field-bg);
+        border: var(--border-width) solid var(--field-border);
+        border-radius: var(--field-radius);
+        transition: border-color var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard);
         overflow: hidden;
+
+        &:hover:not(:focus-within) {
+            border-color: var(--field-border-hover);
+        }
     
         input {
             width: 100%;
+            min-height: calc(var(--field-height) - 2 * var(--border-width));
             background: transparent;
             border: 0px;
             padding: 5px 12px;
             font-style: normal;
             font-weight: normal;
-            font-size: 14px;
-            line-height: 20px;        
+            font-family: var(--font-family-base);
+            font-size: var(--field-font-size);
+            line-height: var(--line-height-base);
             outline: none;
-            color: #000000;
+            color: var(--field-color);
+            @include custom-placeholder(var(--field-placeholder));
             &:-internal-autofill-selected {
                 background-color: transparent !important;
-                color: #000000 !important;
+                color: var(--field-color) !important;
                 appearance: auto !important;
             }
         }
@@ -30,6 +38,7 @@
             left: 12px;
             top: 0px;
             height: 100%;
+            @include icon-tint(var(--input-icon));
             &.app-component-shown {
                 display: flex;
             }
@@ -48,8 +57,8 @@
         }
     }
 
-    &.-focused input {
-        box-shadow: inset 0px 0px 3px #0095ff;
+    &.-focused [data-object-name$="-container"] {
+        @include focus-ring();
     }
     
 }

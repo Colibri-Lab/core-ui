@@ -5,7 +5,7 @@
         font-weight: normal;
         font-size: 14px;
         line-height: 20px;
-        color: #ED3545;
+        color: var(--field-error-color);
         margin-bottom: 10px;
 
         &.app-component-shown {
@@ -23,31 +23,36 @@
             display: inline-flex;
         }
 
-        background: #FFFFFF;
-        border: 1px solid #D9DCE3;
-        border-radius: 3px;
+        background: var(--buttongroup-bg);
+        border: var(--border-width) solid var(--buttongroup-border);
+        border-radius: var(--buttongroup-radius);
+        overflow: hidden;
         margin-bottom: 20px;
 
         button {
             padding: 6px 12px;
             height: 32px;
-            color: #000000;
+            color: var(--buttongroup-color);
             background: transparent;
             border: 0px;
-            border-right: 1px solid #D9DCE3;
+            border-right: var(--border-width) solid var(--buttongroup-border);
 
             &:last-child {
                 border-right: 0px;
             }
 
+            &:hover:not(.-selected):not(:disabled) {
+                background: var(--buttongroup-hover-bg);
+            }
+
             &.-selected {
-                background: #0095FF;
-                color: #ffffff;
+                background: var(--buttongroup-selected-bg);
+                color: var(--buttongroup-selected-color);
             }
         }
 
         &.-focused {
-            box-shadow: 0px 0px 3px #0095ff;
+            box-shadow: var(--field-shadow-focus);
         }
     }
 

@@ -3,9 +3,18 @@
 
     align-items: flex-start;
     justify-content: stretch;
-    background: #ffffff;
-    box-shadow: 0 1px 10px rgba(0, 0, 0, 0.1);
-    border-radius: 3px;
+    background: var(--field-bg);
+    border: var(--border-width) solid var(--field-border);
+    border-radius: var(--field-radius);
+    transition: border-color var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard);
+
+    &:hover {
+        border-color: var(--field-border-hover);
+    }
+
+    &:focus-within {
+        @include focus-ring();
+    }
 
     &.app-component-shown {
         display: flex;
@@ -16,12 +25,12 @@
         font-style: normal;
         font-weight: normal;
         line-height: 24px;
-        color: #435466;
+        color: var(--field-color);
         flex: 1 1;
         outline: none;
 
         &::placeholder {
-            color: #9DA5BE
+            color: var(--field-placeholder);
         }
     }
 

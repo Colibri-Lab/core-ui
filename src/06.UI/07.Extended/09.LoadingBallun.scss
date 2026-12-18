@@ -3,10 +3,11 @@
     right: 20px;
     bottom: 20px;
     
-    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.3);
-    background: #ffffff;
+    box-shadow: var(--shadow-2);
+    background: var(--color-surface);
+    color: var(--loading-color);
 
-    border-radius: 25px;
+    border-radius: var(--radius-pill);
     cursor: pointer;
 
     &.app-component-shown {
@@ -34,14 +35,14 @@
     &.-complete {
         svg {
             path {
-                fill: #0074FF;
+                fill: var(--color-success);
             }
         }
     }
     &.-error {
         svg {
             path {
-                fill: #ff0000;
+                fill: var(--color-danger);
             }
         }
     }

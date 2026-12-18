@@ -1,7 +1,7 @@
 .app-link-viewer-component {
-    color: #0076E0;
+    color: var(--color-link);
     text-decoration: underline;
     &:hover {
-        color: #ffae00;
+        color: var(--color-link-hover);
     }
 }

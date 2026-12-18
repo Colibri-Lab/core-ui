@@ -1,10 +1,10 @@
 .colibri-ui-informers-downloaditem {
     
     padding: 10px;
-    border-radius: 6px;
-    background: white;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
     margin-bottom: 10px;
-    box-shadow: 0px 0px 10px rgba(0,0,0,.5);
+    box-shadow: var(--shadow-2);
     opacity: .8;
 
     &:hover, &.-complete {
@@ -31,7 +31,7 @@
         flex: 0 0 22px;
         svg {
             path {
-                fill: gray;
+                fill: var(--color-text-muted);
             }
             @include rotateInfinite;
         }
@@ -40,7 +40,7 @@
     &.-complete {
         svg {
             path {
-                fill: gray;
+                fill: var(--color-success);
             }
             @include rotateOnes(.5s);
         }

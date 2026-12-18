@@ -9,12 +9,13 @@
     cursor: pointer;
     svg {
         path, rect {
-            fill: #9D9D9D;
+            fill: var(--grid-header-color);
         }
     }
 }
 .app-ui-grid-container {
-    background-color: white;
+    background-color: var(--grid-bg);
+    color: var(--grid-color);
     width: 100%;
     height: 100%; 
     outline: none;
@@ -52,7 +53,7 @@
         }
 
         .app-ui-grid-head {
-            background-color: white;
+            background-color: var(--grid-header-bg);
             position: sticky;
             top: 0;
             z-index: 10;
@@ -77,12 +78,12 @@
                         display: table-cell;
                     }
 
-                    color: #9DA5BE;
+                    color: var(--grid-header-color);
                     vertical-align: middle;
 
                     padding: 10px;
                     margin: 10px;
-                    border-bottom: 1px solid #EAEBF1;
+                    border-bottom: var(--border-width) solid var(--grid-border);
                     background-color: inherit;
                     top: 0;
 
@@ -98,7 +99,7 @@
                         margin: 8px 0px 5px;
                         &:after {
                             content: '';
-                            background: #EAEBF1;
+                            background: var(--grid-border);
                             width: 2px;
                             margin-right: 2px;
                             height: 100%;
@@ -110,17 +111,13 @@
                     .sort-handler {
                         position: absolute;
                         right: 10px;
-                        /* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#e5e5e5+0,ffffff+100&0+0,1+100 */
-                        background: -moz-linear-gradient(left,  rgba(229,229,229,0) 0%, rgba(255,255,255,1) 100%); /* FF3.6-15 */
-                        background: -webkit-linear-gradient(left,  rgba(229,229,229,0) 0%,rgba(255,255,255,1) 100%); /* Chrome10-25,Safari5.1-6 */
-                        background: linear-gradient(to right,  rgba(229,229,229,0) 0%,rgba(255,255,255,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
-                        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00e5e5e5', endColorstr='#ffffff',GradientType=1 ); /* IE6-9 */
+                        background: linear-gradient(to right, transparent, var(--grid-header-bg));
                         padding: 0px 3px 0px 15px;
                         svg {
                             width: 10px;
                             height: 10px;
                             path {
-                                fill: #505050
+                                fill: var(--grid-header-color);
                             }
                         }
                     }
@@ -152,8 +149,8 @@
                 &.app-component-shown {
                     display: table-row;
                 }
-                background: #EDEFF5;
-                border-radius: 3px;
+                background: var(--grid-group-bg);
+                border-radius: var(--radius-sm);
                 cursor: pointer;
                 td {
                     &.app-component-shown {
@@ -178,7 +175,7 @@
                     display: table-row;
                 }
                 &.app-drop-target-component {
-                    border-top: 2px dashed #c0c0c0;
+                    border-top: 2px dashed var(--color-info);
                 }
 
                 &.app-component-hascontextmenu {
@@ -190,7 +187,7 @@
                 }
 
                 &:hover {
-                    background: rgba(209, 215, 233, 0.15);
+                    background: var(--grid-row-hover);
                 }
 
                 .app-contextmenu-icon-component {
@@ -203,18 +200,18 @@
                 background-color: inherit;
 
                 .app-ui-row-cell {
-                    color: #435466;
+                    color: var(--grid-color);
 
                     &.app-component-shown {
                         display: table-cell;
                     }
 
                     &.cell-active {
-                        background-color: #f2f4f9;
+                        background-color: var(--grid-row-hover);
                     }
 
                     &.cell-selected {
-                        background-color: #beddff;
+                        background-color: var(--grid-row-selected-strong);
                     }
 
                     padding: 10px;
@@ -223,7 +220,7 @@
                         padding: 5px;                                
                     }
 
-                    border-bottom: 1px solid #EAEBF1;
+                    border-bottom: var(--border-width) solid var(--grid-border);
                     background-color: inherit;
                     text-overflow: ellipsis;
                     overflow: hidden;
@@ -239,11 +236,11 @@
                 }
 
                 &.row-active {
-                    background-color: #f2f4f9;
+                    background-color: var(--grid-row-hover);
                 }
 
                 &.row-selected {
-                    background-color: #beddff;
+                    background-color: var(--grid-row-selected-strong);
                 }
 
                 [data-object-name="contextmenu-column"] {
@@ -260,9 +257,9 @@
 
             .app-ui-row-template {
                 > td {
-                    color: #435466;
+                    color: var(--grid-color);
                     padding: 10px;
-                    border-bottom: 1px solid #EAEBF1;
+                    border-bottom: var(--border-width) solid var(--grid-border);
                     background-color: inherit;
                     text-overflow: ellipsis;
                     overflow: hidden;
@@ -270,14 +267,14 @@
             }
             
             .app-ui-row:hover + .app-ui-row-template, .app-ui-row-template:hover {
-                background: rgba(209, 215, 233, 0.15);
+                background: var(--grid-row-hover);
             }
             .app-ui-row.row-active + .app-ui-row-template {
-                background-color: #f2f4f9;
+                background-color: var(--grid-row-hover);
             }
 
             .app-ui-row.row-selected + .app-ui-row-template {
-                background-color: #DFEEFF;
+                background-color: var(--grid-row-selected);
             }
 
         }
@@ -301,7 +298,7 @@
     }
 
     .app-ui-grid-footer {
-        background-color: #F6F7F9;
+        background-color: var(--grid-group-bg);
         position: sticky;
         bottom: 0;
         left: 0;
@@ -328,6 +325,6 @@
         font-weight: 600;
         font-size: 20px;
         line-height: 26px;
-        color: #9DA5BE;
+        color: var(--grid-header-color);
     }
 }

@@ -7,8 +7,8 @@
     .app-component-icon {
         width: 17px;
         height: 17px;
-        border: 1px solid #D4D4D4;
-        background-color: transparent;
+        border: var(--border-width) solid var(--field-border);
+        background-color: var(--field-bg);
         border-radius: 50%;
         outline: none;
 
@@ -34,12 +34,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: #2196f3;
-            border: 1px solid #2196f3;
+            background-color: var(--color-accent);
+            border: var(--border-width) solid var(--color-accent);
 
             svg {
                 path {
-                    fill: #ffffff;
+                    fill: var(--color-accent-contrast);
                 }
             }
             
@@ -52,7 +52,7 @@
                 width: 13px;
 
                 path {
-                    fill: #FFFFFF;
+                    fill: var(--color-accent-contrast);
                 }
             }
         }
@@ -65,10 +65,10 @@
 
     &.ui-disabled {
         .app-component-icon {
-            background: #F5F6FA;
+            background: var(--field-bg-disabled);
         }
         .app-component-textspan {
-            color: #888888;
+            color: var(--color-text-disabled);
         }
     }
 
