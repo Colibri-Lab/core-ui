@@ -1058,3 +1058,17 @@ Colibri.Devices.Device = class extends Colibri.Events.Dispatcher {
 
 }
 
+
+/**
+ * Light color mode value returned by Colibri.Devices.Device#Theme.
+ * @const {string}
+ * @memberof Colibri.Devices.Device
+ */
+Colibri.Devices.Device.Light = 'light';
+
+/**
+ * Dark color mode value returned by Colibri.Devices.Device#Theme.
+ * @const {string}
+ * @memberof Colibri.Devices.Device
+ */
+Colibri.Devices.Device.Dark = 'dark';

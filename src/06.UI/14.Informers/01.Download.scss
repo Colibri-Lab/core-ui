@@ -6,11 +6,62 @@
     right: 20px;
     top: 20px;
     background: transparent;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 7px;
+
+    [data-object-name="handle"] {
+        position: absolute;
+        top: -10px;
+        left: 20px;
+        z-index: 1;
+        width: 40px;
+        height: 14px;
+        border-radius: var(--radius-pill);
+        border: var(--border-width) solid var(--informer-border);
+        background: var(--informer-bg);
+        color: var(--informer-close-color);
+        box-shadow: var(--informer-shadow);
+        cursor: ns-resize;
+        touch-action: none;
+        opacity: .6;
+        transition: opacity var(--duration-fast) var(--easing-standard), color var(--duration-fast) var(--easing-standard);
+        &.app-component-shown {
+            display: flex;
+        }
+        align-items: center;
+        justify-content: center;
+        svg {
+            width: 14px;
+            height: 14px;
+            transform: rotate(90deg);
+            path {
+                fill: currentColor;
+            }
+        }
+        &:hover {
+            opacity: 1;
+            color: var(--informer-color);
+        }
+    }
+
+    &:hover [data-object-name="handle"], &.-moving [data-object-name="handle"] {
+        opacity: 1;
+    }
+
+    &.-moving {
+        user-select: none;
+        [data-object-name="handle"] {
+            cursor: grabbing;
+            color: var(--informer-link-color);
+        }
+    }
 
     [data-object-name="list"] {
         [data-object-name="group"] {
             
             > div {
+                padding-top: 0px;
                 .app-component-list-item:not(.disable-default) {
                     padding: 0px 20px;
                     border-bottom: 0px;

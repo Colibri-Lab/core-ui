@@ -34,10 +34,10 @@
         box-shadow: none;
     }
     &.-focused [data-object-name$="-input"] {
-        box-shadow: inset 0px 0px 3px #0095ff;
+        box-shadow: var(--field-shadow-focus);
     }
     &.-focused [data-object-name$="-time"] {
-        box-shadow: inset 0px 0px 3px #0095ff;
+        box-shadow: var(--field-shadow-focus);
     }
 
 }

@@ -8,9 +8,9 @@
     }
     
     &:not(.-warning):not(.-error):not(.-success) {
-        color: #7D859B;
+        color: var(--link-color);
         &:hover {
-            color: #FF6A00;
+            color: var(--link-color-hover);
         }
     }
 

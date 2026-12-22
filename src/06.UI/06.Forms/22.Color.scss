@@ -7,8 +7,9 @@
         gap: 5px;
 
         padding: 5px 0px 5px 5px;
-        background: #FFFFFF;
-        border: 1px solid #D9DCE3;
+        background: var(--field-bg);
+        border: var(--border-width) solid var(--field-border);
+        border-radius: var(--field-radius);
         border-radius: 3px;
 
         [data-object-name$="_color"] {
@@ -44,7 +45,7 @@
     }
 
     &.-focused .app-component-flexbox {
-        box-shadow: inset 0px 0px 3px #0095ff;
+        box-shadow: var(--field-shadow-focus);
     }
 
 

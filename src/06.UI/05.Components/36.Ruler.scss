@@ -12,7 +12,7 @@
 
 
     .colibri-ui-rangepicker-rangepicker-progress-pane {
-        background: rgba(0, 0, 0, .05);
+        background: var(--color-overlay);
         z-index: 1;
         width: 100%;
         height: 100%;
@@ -21,7 +21,7 @@
         >.app-component-pane {
             position: relative;
             padding: 0px;
-            background: rgba(0, 0, 0, .1);
+            background: var(--color-overlay);
             width: 100%;
             height: 100%;
             cursor: grab;
@@ -30,7 +30,7 @@
 
                 width: 5px;
                 height: 100%;
-                background: rgba(0, 0, 0, 0.5);
+                background: var(--color-border-strong);
                 position: absolute;
                 z-index: 1;
                 cursor: col-resize;
@@ -54,7 +54,7 @@
     &.-vertical {
 
         .colibri-ui-rangepicker-rangepicker-progress-pane {
-            background: rgba(0, 0, 0, .05);
+            background: var(--color-overlay);
             z-index: 1;
             width: 100%;
             height: 100%;
@@ -63,7 +63,7 @@
             >.app-component-pane {
                 position: relative;
                 padding: 0px;
-                background: rgba(0, 0, 0, .1);
+                background: var(--color-overlay);
                 width: 100%;
                 height: 100%;
                 cursor: grab;
@@ -72,7 +72,7 @@
 
                     height: 5px;
                     width: 100%;
-                    background: rgba(0, 0, 0, 0.5);
+                    background: var(--color-border-strong);
                     position: absolute;
                     z-index: 1;
                     cursor: row-resize;

@@ -5,7 +5,7 @@
         font-weight: 400 !important;
         font-size: 16px !important;
         line-height: 18px !important;
-        color: #000;
+        color: var(--color-text);
         min-height: auto;
     }
 
@@ -19,7 +19,7 @@
             font-weight: 700;
             font-size: 16px;
             line-height: 18px;
-            color: #0B1F35;
+            color: var(--field-color);
             background: transparent;
         }
         
@@ -40,7 +40,7 @@
             font-weight: 400;
             font-size: 16px;
             line-height: 18px;
-            color: #c0c0c0;
+            color: var(--color-text-muted);
         } 
         [data-object-name="max-text"] {
             margin-left: auto;
@@ -48,7 +48,7 @@
     }
 
     .colibri-ui-rangepicker-rangepicker-progress-pane {
-        background: #B5B2B2;
+        background: var(--progressbar-track);
         height: 4px;
         margin-left: 8px;
         width: calc(100% - 16px);
@@ -56,14 +56,14 @@
             max-width: 100%;
             position: relative;
             padding: 0px 0px 0px 8px;
-            background: #888;
+            background: var(--progressbar-fill);
             height: 4px;
             width: 0%;
             > .app-component-pane {
                 width: 16px;
                 height: 16px;
                 top: -6px;
-                background: #888;
+                background: var(--progressbar-fill);
                 border-radius: 50%;
                 position: absolute;
                 z-index: 1;

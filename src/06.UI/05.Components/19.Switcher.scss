@@ -18,13 +18,13 @@
     .prev-button,
     .next-button {
         cursor: pointer;
-        color: #7D859B;
+        color: var(--color-text-secondary);
 
         &.disabled {
             cursor: no-drop;
 
             & > svg > path {
-                stroke: #C4C8D4;
+                stroke: var(--color-text-disabled);
             }
         }
     }

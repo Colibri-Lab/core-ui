@@ -22,11 +22,12 @@
     align-items: stretch;
     justify-content: stretch;
 
-    background: #1f1f1f;
-    box-shadow: 0 1px 4px rgba(68, 72, 85, 0.06), 0 4px 8px rgba(0, 0, 0, 0.06);
-    border-radius: 5px;
+    background: var(--contextmenu-bg);
+    color: var(--contextmenu-color);
+    box-shadow: var(--contextmenu-shadow);
+    border-radius: var(--contextmenu-radius);
 
-    padding: 10px 0 10px 0;
+    padding: var(--space-2) 0;
 
     &.-ltrt {
         margin-right: 2px;
@@ -59,20 +60,24 @@
         justify-content: flex-start;
 
         cursor: pointer;
-        padding: 10px 20px 10px 20px;
+        padding: var(--space-3) var(--space-4);
 
         &:hover {
-            background: #2f323a;
+            background: var(--contextmenu-item-hover);
+            .app-component-textspan {
+                color: var(--contextmenu-item-hover-color);
+            }
+            [data-object-name$="-icon"] svg:not(.colored) {
+                filter: var(--contextmenu-icon-hover-filter);
+            }
         }
 
         [data-object-name$="-icon"] {
-            width: 22px;
-            height: 22px;
-            margin-right: 10px;
+            width: var(--space-6);
+            height: var(--space-6);
+            margin-right: var(--space-3);
             svg:not(.colored) {
-                path, rect, circle {
-                    filter:invert(1)
-                }
+                filter: var(--contextmenu-icon-filter);
             }
         }
 
@@ -82,7 +87,7 @@
             margin-left: auto;
             svg {
                 path, rect, circle {
-                    fill: white;
+                    fill: var(--contextmenu-color);
                 }
             }
         }
@@ -90,10 +95,10 @@
         .app-component-textspan {
             font-style: normal;
             font-weight: normal;
-            font-size: 16px;
+            font-size: var(--font-size-md);
             line-height: 20px;
             letter-spacing: 0.01em;
-            color: #FFFFFF;
+            color: var(--contextmenu-color);
             white-space: nowrap;
         }
 
@@ -102,14 +107,14 @@
     hr {
         border: 0px;
         height: 1px;
-        background: rgba(255,255,255,.1);
+        background: var(--color-border);
     }
 
     &.app-context-menu-white {
 
-        background: #ffffff;
-        border-radius: 3px;
-        box-shadow: 0 1px 4px rgba(44, 48, 59, 0.1), 0 4px 12px rgba(44, 48, 59, 0.15);
+        background: var(--contextmenu-bg);
+        border-radius: var(--contextmenu-radius);
+        box-shadow: var(--contextmenu-shadow);
 
         .app-contextmenu-item-component {
             .app-component-textspan {
@@ -117,13 +122,13 @@
                 font-weight: normal;
                 font-size: 14px;
                 line-height: 20px;
-                color: #14151A;
+                color: var(--contextmenu-color);
             }
 
             &:hover {
-                background: #0095FF;
+                background: var(--contextmenu-item-hover);
                 .app-component-textspan {
-                    color: #ffffff;
+                    color: var(--contextmenu-item-hover-color);
                 }
             }
 
@@ -132,7 +137,7 @@
         }
 
         hr {
-            background: rgba(0,0,0,.1);
+            background: var(--color-border);
         }
 
     }

@@ -28,14 +28,9 @@
 
         [data-object-name$="-clear"] {
             cursor: pointer;
+            @include icon-tint(var(--input-icon));
         }
 
     
     }
-
-    
-    &.-focused input {
-        box-shadow: inset 0px 0px 3px #0095ff;
-    }
-
 }

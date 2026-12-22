@@ -12,14 +12,25 @@
     width: 100%;
 
     position: relative;
-    background: #ffffff;
-    border: 1px solid #d9dce3;
-    border-radius: 3px;
-    height: 30px;
+    background: var(--field-bg);
+    border: var(--border-width) solid var(--field-border);
+    border-radius: var(--field-radius);
+    min-height: var(--field-height);
+    transition: border-color var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard);
+
+    &:hover {
+        border-color: var(--field-border-hover);
+    }
+
+    &:focus-within {
+        @include focus-ring();
+    }
 
     [data-object-name="icon"] {
+        margin-inline-start: var(--space-3);
         width: 20px;
         height: 20px;
+        @include icon-tint(var(--input-icon));
         svg {
             width: 20px;
             height: 20px;
@@ -57,6 +68,7 @@
         line-height: 20px;
         outline: none;
         font-family: inherit;
+        color: var(--field-color);
         &[type=date] {
             width: 0px;
         }
@@ -66,17 +78,17 @@
 }
 
 .app-date-selector-popup-component {
-    background-color: #ffffff;
-    box-shadow: 0 6px 12px rgb(0 0 0 / 18%);
+    background-color: var(--calendar-bg);
+    box-shadow: var(--calendar-shadow);
     position: absolute;
     padding: 15px;
-    border-radius: 5px;
+    border-radius: var(--radius-md);
     top: 100%;
     left: 0px;
     width: 300px;
 
     &.-up {
-        box-shadow: 0 0 12px rgb(0 0 0 / 18%);
+        box-shadow: var(--calendar-shadow);
     }
 
     &.app-component-shown {
@@ -108,23 +120,23 @@
         td {
             cursor: pointer;
             &:not(.ntm):not(.disabled) {
-                border-radius: 3px;
+                border-radius: var(--radius-xs);
             }
             &:not(.ntm):not(.disabled):hover {
-                background: #e4f4ff;
+                background: var(--calendar-day-hover);
             }
             &.disabled {
-                color: #B5B2B2;
+                color: var(--calendar-day-muted);
             }
             &.current {
-                background-color: #4295fa;
-                color: #ffffff;
+                background-color: var(--calendar-day-selected);
+                color: var(--color-accent-contrast);
                 &:hover {
-                    background-color: #4295fa !important;
+                    background-color: var(--calendar-day-selected) !important;
                 }
             }
             &.today {
-                box-shadow: 0px 0px 0px 1px #cccccc inset;
+                box-shadow: inset 0 0 0 var(--border-width) var(--color-border-strong);
             }
         }
     }
@@ -142,7 +154,7 @@
     }
     thead {
         td {
-            color: #435466;
+            color: var(--color-text);
         }
     }
 

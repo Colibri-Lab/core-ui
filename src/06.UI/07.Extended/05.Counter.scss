@@ -6,15 +6,15 @@
     
     width: 19px;
     height: 19px;
-    background: #C4C8D4;
-    color: #ffffff;
+    background: var(--counter-bg);
+    color: var(--counter-color);
 
     font-style: normal;
     font-weight: 600;
     font-size: 12px;
     line-height: 1px;
     text-align: center;
-    border-radius: 50%;
+    border-radius: var(--radius-pill);
 
     align-items: center;
     justify-content: center;

@@ -1,31 +1,45 @@
 .app-component-chart {
   width: 100%;
-  
 
   .app-component-barchart {
     width: 100%;
 
     .barchart-body {
-      height: 5px;
-      background-color: black;
+      height: var(--barchart-thickness);
+      background-color: var(--barchart-color);
+      border-radius: var(--barchart-radius);
       width: 100%;
+      transition: opacity var(--duration-fast) ease;
+    }
+
+    &:hover .barchart-body {
+      opacity: var(--barchart-hover-opacity);
     }
   }
 
   &.app-component-chart-vertical {
-    overflow: auto;
+    height: var(--barchart-height);
+    overflow: hidden;
     &.app-component-shown {
       display: flex;
     }
     align-items: stretch;
     justify-content: flex-start;
+    gap: var(--barchart-gap);
     .app-component-barchart {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: var(--barchart-max-width);
       width: auto;
       height: 100%;
       &.app-component-shown {
         display: flex;
       }
       align-items: flex-end;
+
+      .barchart-body {
+        border-radius: var(--barchart-radius) var(--barchart-radius) 0 0;
+      }
     }
   }
 }

@@ -6,9 +6,9 @@
     .app-component-icon {
         width: 17px;
         height: 17px;
-        border: 1px solid #D4D4D4;
-        background-color: transparent;
-        border-radius: 2px;
+        border: var(--border-width) solid var(--checkbox-border);
+        background-color: var(--checkbox-bg);
+        border-radius: var(--checkbox-radius);
 
         svg {
             display: block;
@@ -24,12 +24,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: #2196f3;
-            border: 1px solid #2196f3;
+            background-color: var(--checkbox-checked-bg);
+            border: var(--border-width) solid var(--checkbox-checked-bg);
 
             svg {
                 path {
-                    fill: #ffffff;
+                    fill: var(--checkbox-mark-color);
                 }
             }
         }

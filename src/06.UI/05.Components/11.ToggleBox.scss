@@ -11,8 +11,8 @@
 
     .toggle {
         position: relative;
-        background: #ADB2C2;
-        border-radius: 45px;
+        background: var(--toggle-track);
+        border-radius: var(--toggle-radius);
         margin-right: 6px;
         width: 20px;
         height: 12px;
@@ -23,8 +23,8 @@
             left: 2px;
             top: 0;
             position: absolute;
-            background: #FFFFFF;
-            border-radius: 50%;
+            background: var(--toggle-thumb);
+            border-radius: var(--radius-round);
             width: 8px;
             height: 8px;
         }
@@ -42,8 +42,8 @@
 
     &.-selected {
         .toggle {
-            background: #0095FF;
-            border-radius: 45px;
+            background: var(--toggle-track-on);
+            border-radius: var(--toggle-radius);
             .box {
                 left: calc(100% - 10px);
             }

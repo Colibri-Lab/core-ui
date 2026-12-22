@@ -6,7 +6,7 @@
     right: 0; 
     bottom: 0; 
     left: 0;
-    background: #ffffff;
+    background: var(--color-bg);
 
     align-items: center;
     justify-content: center;
@@ -26,12 +26,12 @@
             margin-top: 24px;
             width: 100%;
             min-width: 160px;
-            background: #D9DCE3;
+            background: var(--progressbar-track);
             border-radius: 5px;
             height: 4px;
             .app-progress-bar-progress-component {
                 height: 4px;
-                background: #0094E7;
+                background: var(--progressbar-fill);
                 border-radius: 5px;
             }
         }

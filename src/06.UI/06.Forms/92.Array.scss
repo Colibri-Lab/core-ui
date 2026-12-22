@@ -4,7 +4,8 @@
     margin-top: 10px;
     margin-bottom: 10px;
     padding: 10px;
-    border: 1px solid #D9DCE3;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
 
     >[data-object-name$="-title"] {
         display: block;
@@ -16,7 +17,7 @@
         font-weight: normal;
         font-size: 14px;
         line-height: 140%;
-        color: #0076E0;
+        color: var(--color-link);
         cursor: pointer;
         margin-top: 8px;
 
@@ -40,7 +41,7 @@
 
                 >.app-component-object-field {
                     &:hover {
-                        background: transparentize(#000000, .99);
+                        background: var(--color-surface-hover);
                     }
 
                     margin-top: 0px;
@@ -48,7 +49,7 @@
                     padding: 0px 30px 0px 0px;
                     min-height: 65px;
                     border: 0px;
-                    border-bottom: 1px solid #D9DCE3;
+                    border-bottom: var(--border-width) solid var(--color-border);
                     > [data-object-name$=-content] > [data-object-name$=-container] {
                         padding-top: 0px;
                     }

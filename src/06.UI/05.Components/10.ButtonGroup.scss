@@ -8,5 +8,13 @@
     &.-vertical {
         flex-direction: column;
     }
-    
+
+    > button {
+        &.-selected {
+            background: var(--buttongroup-selected-bg);
+            color: var(--buttongroup-selected-color);
+            @include icon-current-color();
+        }
+    }
+
 }

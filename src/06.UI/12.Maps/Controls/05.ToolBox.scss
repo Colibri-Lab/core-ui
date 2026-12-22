@@ -10,10 +10,10 @@
 
     > .app-ui-component.-selected {
 
-        background: #1C274C;
+        background: var(--color-accent);
         svg {
             path {
-                fill: #ffffff;
+                fill: var(--color-text-inverse);
             }
         }
 

@@ -1,0 +1,87 @@
+.app-component-piechart {
+    color: var(--chart-legend-color);
+    font-size: var(--chart-legend-font-size);
+
+    .piechart-title {
+        margin-bottom: var(--space-3);
+        color: var(--chart-title-color);
+        font-size: var(--font-size-md);
+        font-weight: 600;
+    }
+
+    .piechart-body {
+        &.app-component-shown {
+            display: flex;
+        }
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-4);
+    }
+
+    .piechart-diagram {
+        width: var(--piechart-size);
+        height: var(--piechart-size);
+        flex: 0 0 auto;
+
+        svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    .piechart-track {
+        stroke: var(--chart-track);
+    }
+
+    .piechart-segment {
+        transition: opacity var(--duration-fast) ease;
+        &:hover {
+            opacity: 0.8;
+        }
+    }
+
+    .piechart-legend {
+        &.app-component-shown {
+            display: flex;
+        }
+        flex-direction: column;
+        gap: var(--space-2);
+        width: 100%;
+    }
+
+    .piechart-legend-item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        line-height: 1.3;
+    }
+
+    .piechart-legend-marker {
+        flex: 0 0 auto;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+
+    .piechart-legend-title {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .piechart-legend-value {
+        flex: 0 0 auto;
+        color: var(--chart-title-color);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    @for $i from 1 through 8 {
+        .-color-#{$i} {
+            stroke: var(--chart-color-#{$i});
+            &.piechart-legend-marker {
+                background: var(--chart-color-#{$i});
+            }
+        }
+    }
+}

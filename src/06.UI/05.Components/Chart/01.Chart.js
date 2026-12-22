@@ -119,7 +119,7 @@ Colibri.UI.Chart = class extends Colibri.UI.Component {
 
         for(const v of this._value) {
 
-            const percent = (v.value / maxValue) * maxPercent;
+            const percent = maxValue > 0 ? (v.value / maxValue) * maxPercent : 0;
 
             let barchart = this.AddBarchart(v?.id ?? String.MD5(v.title));
             barchart.textValue = v.title;

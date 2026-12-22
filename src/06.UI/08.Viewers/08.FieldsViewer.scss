@@ -9,7 +9,7 @@
             font-weight: normal;
             font-size: 14px;
             line-height: 140%;
-            color: #5B6173;
+            color: var(--field-label-color);
             padding-bottom: 5px;
             &.app-component-shown {
                 display: block;
@@ -21,7 +21,7 @@
 
         }
         .app-field-container {
-            color: #14151A;
+            color: var(--field-color);
             .app-field-pane {
                 padding-bottom: 0px;
             }

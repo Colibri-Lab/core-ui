@@ -4,7 +4,8 @@
     margin-top: 10px;
     margin-bottom: 10px;
     padding: 10px;
-    border: 1px solid #D9DCE3;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
 
     > [data-object-name$="-title"] {
         display: block;
@@ -16,7 +17,7 @@
         font-weight: normal;
         font-size: 14px;
         line-height: 140%;
-        color: #0076E0;
+        color: var(--color-link);
         cursor: pointer;
         margin-top: 8px;
         display: inline-block;

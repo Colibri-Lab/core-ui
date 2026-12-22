@@ -18,14 +18,14 @@
             content: '';
             height: 1px;
             width: 10px;
-            background: #c0c0c0;
+            background: var(--split-handle-bg);
         }
         &:before {
             content: '';
             display: block;
             height: 1px;
             width: 10px;
-            background: #c0c0c0;
+            background: var(--split-handle-bg);
         }
 
        

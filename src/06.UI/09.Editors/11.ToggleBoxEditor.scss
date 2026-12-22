@@ -4,7 +4,7 @@
     height: 100%;
 
     &.-invalid {
-        background: transparentize(#ED3545, .8);
+        background: var(--color-danger-soft);
     }
 
 }

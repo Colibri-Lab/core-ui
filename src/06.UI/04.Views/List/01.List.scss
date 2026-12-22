@@ -1,6 +1,6 @@
 .app-component-list {
     width: 100%;
-    border-bottom-left-radius: 3px;
+    border-bottom-left-radius: var(--radius-sm);
     overflow: auto;
 
     padding-bottom: 10px;
@@ -28,7 +28,7 @@
                     height: 0;
                     border-style: solid;
                     border-width: 4px 4.5px 0 4.5px;
-                    border-color: #000000 transparent transparent transparent;
+                    border-color: var(--list-group-color) transparent transparent transparent;
                     margin-left: 10px;
                 }
             }
@@ -51,7 +51,8 @@
             user-select: none;
             display: inline-block;
             font-weight: 600;
-            font-size: 16px;
+            font-size: var(--font-size-md);
+            color: var(--list-group-color);
             &:empty {
                 display: none;
             }
@@ -62,7 +63,7 @@
             &:empty:after {
                 content: attr(data-empty);
                 font-size: 14px;
-                color: gray;
+                color: var(--color-text-placeholder);
                 width: 100%;
                 text-align: center;
                 padding: 50px 0px;
@@ -76,14 +77,14 @@
             user-select: none;
 
 
-            border-bottom: 1px solid #EAEAEA;
+            border-bottom: var(--border-width) solid var(--color-border-soft);
 
             &:hover {
-                background: #D6EEFF;
+                background: var(--list-item-hover);
             }
 
             &.app-component-selected {
-                background: #e6e6e6;
+                background: var(--list-item-selected);
             }
         
         }
@@ -95,7 +96,7 @@
             >div {
                 > .app-component-list-item:not(.disable-default) {
                     &.app-component-selected {
-                        background: #D6EEFF;
+                        background: var(--list-item-selected);
                     }
                 }
             }

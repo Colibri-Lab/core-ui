@@ -2,8 +2,8 @@
     
     [data-object-name$="-content"] > [data-object-name$="-container"] {
 
-        background: #FFFFFF;
-        border-radius: 3px;
+        background: var(--field-bg);
+        border-radius: var(--field-radius);
  
         display: flex;
         align-items: center;
@@ -16,6 +16,6 @@
     }
 
     &.-focused input {
-        box-shadow: inset 0px 0px 3px #0095ff;
+        box-shadow: var(--field-shadow-focus);
     }
 }

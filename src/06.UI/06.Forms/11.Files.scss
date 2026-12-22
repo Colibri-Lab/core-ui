@@ -38,7 +38,7 @@
                                 font-style: normal;
                                 font-weight: normal;
                                 font-size: 14px;
-                                color: #0076E0;
+                                color: var(--color-link);
                                 text-overflow: ellipsis;
                                 white-space: nowrap;
                                 width: 65%;
@@ -77,11 +77,11 @@
                         font-weight: normal;
                         font-size: 14px;
                         line-height: 20px;
-                        color: #0076E0;
+                        color: var(--color-link);
                     }
                     &.-full {
                         span {
-                            color: #7D859B;
+                            color: var(--color-text-muted);
                             font-size: 12px;
                         }
                     }
@@ -130,8 +130,8 @@
             .app-component-list {
                 max-height: 150px;
                 margin-bottom: 10px;
-                background: #FFFFFF;
-                border: 1px solid #F2F2F2;
+                background: var(--color-surface);
+                border: var(--border-width) solid var(--color-border-soft);
                 border-radius: 0;
                 padding: 0;
 
@@ -151,7 +151,7 @@
                         background: transparent;
 
                         &:hover {
-                            background: #D6EEFF;
+                            background: var(--color-surface-hover);
                         }
 
                         &:last-child {
@@ -178,7 +178,7 @@
 
                                 path {
                                     stroke: none;
-                                    fill: #5B6173;
+                                    fill: var(--color-text-secondary);
                                 }
                             }
                         }
@@ -194,14 +194,14 @@
                                 height: 9px;
 
                                 path {
-                                    stroke: #14151A;
-                                    fill: #14151A;
+                                    stroke: var(--color-text);
+                                    fill: var(--color-text);
                                 }
                             }
 
                             &:hover svg path {
-                                stroke: #FF6A00;
-                                fill: #FF6A00;
+                                stroke: var(--color-danger);
+                                fill: var(--color-danger);
                             }
                         }
 
@@ -210,7 +210,7 @@
                             margin-left: 10px;
                             padding: 10px 15px;
                             text-decoration: underline;
-                            color: #0076E0;
+                            color: var(--color-link);
                         }
                     }
                 }

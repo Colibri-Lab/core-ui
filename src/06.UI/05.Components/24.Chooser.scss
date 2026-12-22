@@ -12,9 +12,9 @@
     cursor: pointer;
 
     position: relative;
-    background: #FFFFFF;
-    border: 1px solid #D9DCE3;
-    border-radius: 3px;
+    background: var(--input-bg);
+    border: var(--border-width) solid var(--input-border);
+    border-radius: var(--input-radius);
 
     [data-object-name$="-input"] {
         input {
@@ -31,7 +31,7 @@
         &:hover {
             svg {
                 path {
-                    fill: #000000;
+                    fill: var(--input-color);
                 }
             }
         }

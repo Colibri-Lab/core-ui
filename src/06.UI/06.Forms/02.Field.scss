@@ -3,6 +3,12 @@
     margin-bottom: 16px;
     position: relative;
 
+    // The focus ring belongs to the inner control, not to the whole field.
+    &.app-ui-component:focus,
+    &.app-ui-component.-focused {
+        box-shadow: none;
+    }
+
     [data-object-name="checkable-title-container"] {
         gap: 10px;
         flex-wrap: nowrap;
@@ -25,8 +31,9 @@
         font-weight: normal;
         font-size: 14px;
         line-height: 140%;
-        color: #5B6173;   
+        color: var(--field-label-color);
         font-weight: bold;
+        font-size: var(--field-label-size);
         &.app-component-shown {
             display: block;
         }
@@ -56,7 +63,7 @@
             font-weight: normal;
             font-size: 14px;
             line-height: 20px;      
-            color: #ED3545;  
+            color: var(--field-error-color);
             margin-bottom: 10px;
             &.app-component-shown {
                 display: block;
@@ -73,7 +80,7 @@
             font-weight: normal;
             font-size: 12px;
             line-height: 14px; 
-            color: #7D859B;
+            color: var(--field-note-color);
             padding-top: 4px;
             &:empty {
                 display: none;
@@ -86,13 +93,14 @@
         font-weight: normal;
         font-size: 12px;
         line-height: 12px;
-        color: #5B6173;
+        color: var(--field-label-color);
         position: absolute;
         right: 8px;
         top: 10px;
         cursor: pointer;
         width: 15px;
         height: 15px;
+        @include icon-current-color();
         svg {
             width: 15px;
             height: 15px;

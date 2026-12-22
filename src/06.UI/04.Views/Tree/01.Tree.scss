@@ -30,6 +30,7 @@
 
 	.nodes {
 		flex: 1 1 100%;
+		color: var(--tree-color);
 
 		.expanded > .nodes {
 			display: block;
@@ -47,8 +48,9 @@
 				display: flex;
 				align-items: center;
 				justify-content: stretch;
-				padding: 12px 0 10px 10px;
+				padding: var(--tree-node-padding);
 				border: 1px solid transparent;
+				border-radius: var(--tree-node-radius);
 				cursor: pointer;
 				position: relative;
 
@@ -72,15 +74,15 @@
 						text-transform: none;
 						padding: 5px;
 						padding: 8px 12px;
-						background: rgba(0,0,0,.7);
-						border-radius: 2px;
+						background: var(--tooltip-bg);
+						border-radius: var(--tooltip-radius);
 						max-width: 400px;
 						font-size: 14px;
 						text-align: left;
 						font-weight: normal;
-						color: #fff;
+						color: var(--tooltip-color);
 						opacity: 0;
-						box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.2);
+						box-shadow: var(--dropdown-shadow);
 						transition: opacity 0.3s, visiblity 0s;
 						white-space: normal;
 
@@ -108,26 +110,27 @@
 					z-index: 1;
 				}
 				&:hover {
-					background-color: #f6f7f9;
+					background-color: var(--tree-node-hover);
 				}
 
 				&.selected {
-					background-color: #d1e7ff;
-					border-radius: 3px;
+					background-color: var(--tree-node-selected);
+					color: var(--tree-node-selected-color);
 				}
 
 				> span, > input {
-					margin-left: 12px;
-					font-size: 14px;
+					margin-left: var(--tree-node-gap);
+					font-size: var(--tree-font-size);
+					font-weight: var(--tree-font-weight);
 					flex: 1 1;
 					overflow: hidden;
 					white-space: nowrap;
 					text-overflow: ellipsis;
 				}
 				> span b {
-					background: #ffeb3b;
-					border: 1px solid #f2f2f2;
-					border-radius: 2px;
+					background: var(--tree-highlight);
+					border: var(--border-width) solid var(--color-border-soft);
+					border-radius: var(--radius-xs);
 					padding: 0 2px;
 				}
 				> input {
@@ -136,21 +139,60 @@
 					border: 0px;
 					outline: none;
 					padding: 5px 10px;
+					background: var(--field-bg);
+					color: var(--field-color);
+					border-radius: var(--field-radius);
 				}
 				> em {
-					padding-left: 10px;
+					margin-left: var(--tree-node-gap);
+					display: inline-flex;
+					align-items: center;
 					svg {
-						width: 28px;
-						height: 28px;
+						width: var(--tree-icon-size);
+						height: var(--tree-icon-size);
 					}
+				}
+				> em:first-of-type {
+					margin-left: 0;
+				}
+				> em.check:empty,
+				> em.icon:empty {
+					display: none;
 				}
 
 				.expander {
 					cursor: pointer;
-					width: 12px;
-					flex: 0 0 12px;
-					height: 12px;
-					background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0.5' y='0.5' width='11' height='11' rx='1.5' stroke='%23435466'/%3E%3Crect x='2.76929' y='5.53845' width='6.46154' height='0.923077' rx='0.461538' fill='%23435466'/%3E%3Crect x='5.53845' y='2.76923' width='0.923077' height='6.46154' rx='0.461538' fill='%23435466'/%3E%3C/svg%3E%0A");
+					width: var(--tree-expander-size);
+					flex: 0 0 var(--tree-expander-size);
+					height: var(--tree-expander-size);
+					position: relative;
+					border: var(--border-width) solid currentColor;
+					border-radius: var(--radius-xs);
+					background: transparent;
+
+					&::before,
+					&::after {
+						content: '';
+						position: absolute;
+						background: currentColor;
+						border-radius: 1px;
+					}
+
+					&::before {
+						left: 2px;
+						right: 2px;
+						top: 50%;
+						height: 1px;
+						transform: translateY(-50%);
+					}
+
+					&::after {
+						top: 2px;
+						bottom: 2px;
+						left: 50%;
+						width: 1px;
+						transform: translateX(-50%);
+					}
 				}
 				.check {
 					
@@ -169,38 +211,54 @@
 			}
 
 			.nodes {
-				margin-left: 18px;
+				margin-left: var(--tree-indent);
 			}
 		}
 
 		.expanded > div:not([data-object-name]) > .expander {
-			background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0.5' y='0.5' width='11' height='11' rx='1.5' stroke='%23435466'/%3E%3Crect x='2.76904' y='5.53845' width='6.46154' height='0.923077' rx='0.461538' fill='%23435466'/%3E%3C/svg%3E%0A");
+			&::after {
+				display: none;
+			}
 		}
 
 		.is-leaf > div:not([data-object-name]) > .expander {
 			cursor: unset;
-			background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0.5' y='0.5' width='11' height='11' rx='1.5' stroke='%23435466'/%3E%3Crect x='4' y='4' width='4' height='4' rx='2' fill='%23435466'/%3E%3C/svg%3E%0A");
+			border: 0;
+
+			&::before {
+				width: var(--tree-leaf-dot-size);
+				height: var(--tree-leaf-dot-size);
+				left: 50%;
+				top: 50%;
+				right: auto;
+				transform: translate(-50%, -50%);
+				border-radius: 50%;
+			}
+
+			&::after {
+				display: none;
+			}
 		}
 	}
 
 	&.app-drop-component {
 		.node.app-drop-target-component {
 			> div:first-of-type {
-				border: 1px dashed #4CB5FF;
+				border: 1px dashed var(--color-info);
 				>dd:first-of-type {
-					border: 1px dashed #4CB5FF;
+					border: 1px dashed var(--color-info);
 					border-right: 0px;
 					border-left: 0px;
 					&.drag-element {
-						background: #4CB5FF;
+						background: var(--color-info);
 					}
 				}
 				>dd:last-of-type { 
-					border: 1px dashed #4CB5FF;
+					border: 1px dashed var(--color-info);
 					border-right: 0px;
 					border-left: 0px;
 					&.drag-element {
-						background: #4CB5FF;
+						background: var(--color-info);
 					}
 				}
 			}	
@@ -211,10 +269,14 @@
 	> .nodes > .node > div:not([data-object-name]) {
 		margin-left: 0px;
 
-		span {
-			font-size: 16px;
-			color: #2f323a;
-			font-weight: bold;
+		> em.icon svg {
+			width: var(--tree-root-icon-size);
+			height: var(--tree-root-icon-size);
+		}
+
+		> span {
+			font-size: var(--tree-root-font-size);
+			font-weight: var(--tree-root-font-weight);
 		}
 	}
 	
@@ -225,4 +287,10 @@
 			}	
 		}
 	}
+}
+
+// Default tree icon color; low specificity so trees can tint their own node types.
+:where(.app-ui-tree-component .node > div) > em.icon {
+	@include icon-tint(var(--tree-icon-color));
+	@include icon-badge(var(--tree-icon-badge), var(--tree-icon-badge-shade));
 }
