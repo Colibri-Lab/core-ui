@@ -6,11 +6,22 @@
         justify-content: flex-start;
         gap: 5px;
 
-        padding: 5px 0px 5px 5px;
+        box-sizing: border-box;
+        min-height: var(--field-height);
+        padding: 0px 0px 0px var(--space-3);
         background: var(--field-bg);
         border: var(--border-width) solid var(--field-border);
         border-radius: var(--field-radius);
-        border-radius: 3px;
+        transition: border-color var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard);
+
+        // The whole field owns the focus indicator, the inner input has none.
+        &:hover:not(:focus-within) {
+            border-color: var(--field-border-hover);
+        }
+
+        &:focus-within {
+            @include focus-ring();
+        }
 
         [data-object-name$="_color"] {
             flex: 0 0 20px;
@@ -37,16 +48,21 @@
         }
 
         .app-input-component {
+            min-height: 0;
             border: 0px;
             background: transparent;
             padding: 0px;
+
+            &:hover,
+            &:focus-within {
+                border: 0px;
+                box-shadow: none;
+                outline: none;
+            }
         }
 
     }
 
-    &.-focused .app-component-flexbox {
-        box-shadow: var(--field-shadow-focus);
-    }
 
 
 

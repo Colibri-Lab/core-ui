@@ -312,6 +312,9 @@ Colibri.UI.Grid.Cell = class extends Colibri.UI.Component {
      * @type {Colibri.UI.Component}
      */
     set viewer(value) {
+        if (this._viewerObject && this._viewer !== value) {
+            this._removeViewer();
+        }
         this._viewer = value;
         this._createViewer();
     }
