@@ -5,11 +5,11 @@
     
     --p:0;
     --b:18px;
-    --c:black;
+    --c: var(--color-accent);
     --w:24px;
     
     border-radius: 50%;
-    border: 1px solid black;
+    border: var(--border-width) solid var(--color-border);
     width:var(--w);
     aspect-ratio:1;
     position: relative;

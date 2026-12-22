@@ -8,16 +8,16 @@
     height: auto;
     padding: 0px;
 
-    color: #4CB5FF;
-    fill: #4CB5FF;
+    color: var(--button-link-color);
+    fill: currentColor;
     .app-component-textspan {
-        color: #4CB5FF;
+        color: inherit;
     }
 
     &.-error {
-        color: #ED3545;
+        color: var(--color-danger);
         .app-component-textspan {
-            color: #ED3545;
+            color: inherit;
         }   
     }
 

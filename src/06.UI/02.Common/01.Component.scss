@@ -7,6 +7,7 @@
     user-select: none;
 
     line-height: 100%;
+    outline: none;
     * {
         line-height: 100%;
     }
@@ -39,9 +40,10 @@
         }
     }
 
-    &:focus,
-    &.-focused {
-        box-shadow: $focus-shadow;
+    // Only input/selection controls show focus; they draw it themselves.
+    *:not(input):not(textarea):not(select):not([contenteditable]):focus,
+    *:not(input):not(textarea):not(select):not([contenteditable]):focus-visible {
+        outline: none;
     }
    
     @include custom-scroll(
@@ -55,11 +57,11 @@
         @media screen and (-webkit-min-device-pixel-ratio:0) { 
             & {
                 -webkit-background-clip: text;
-                background-color: rgba(0,0,0,0);
+                background-color: transparent;
                 transition: background-color .3s;
             }
             &.-scrolling {
-                background-color: rgba(0,0,0,0.18);  
+                background-color: var(--scrollbar-thumb);
             }
             
             &::-webkit-scrollbar-track {
@@ -83,25 +85,24 @@
 
         &.-selected {
             .app-component-icon {
-                background: #4CB5FF;
+                background: var(--color-accent-soft);
+                @include icon-tint(var(--color-accent));
             }
         }
         
+        // Colibri.UI.ContextMenuIcon draws its dots with fill="black": tint them from the theme.
         .app-component-icon {
             width: 17px;
             height: 32px;
             background: transparent;
             border-radius: 2px;
+            @include icon-tint(var(--color-text-muted));
             &.app-component-shown {
                 display: block;
             }
             &:hover {
-                background: #4CB5FF;
-                svg {
-                    circle {
-                        fill: #ffffff;
-                    }
-                }
+                background: var(--color-accent-soft);
+                @include icon-tint(var(--color-accent));
             }
         }
     }
@@ -118,4 +119,16 @@
     height: 100%;
     background: transparent;
     cursor: default;
+}
+// Selection controls without an own focus style keep the shared focus ring.
+.app-component-checkbox,
+.app-component-radio,
+.app-togglebox-component,
+.app-component-switcher,
+.app-chooser-component,
+.app-color-component {
+    &:focus-visible,
+    *:focus-visible {
+        box-shadow: $focus-shadow;
+    }
 }

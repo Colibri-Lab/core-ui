@@ -25,17 +25,17 @@
             display: flex;
             align-items: center;
             height: 60px;
-            background: #F6F7F9;
-            box-shadow: inset 0 1px 0 #D1D7E9;
+            background: var(--window-footer-bg);
+            box-shadow: inset 0 var(--border-width) 0 var(--window-border);
             padding-left: 30px;
             min-height: 60px;
             .app-component-image-view-window-close-button {
-                background: #FFFFFF;
-                border: 1px solid #D1D7E9;
+                background: var(--button-bg);
+                border: var(--border-width) solid var(--window-border);
                 box-sizing: border-box;
-                box-shadow: 0 4px 4px rgba(153, 153, 153, 0.1);
-                border-radius: 2px;
-                color: #435466;
+                box-shadow: var(--shadow-1);
+                border-radius: var(--button-radius);
+                color: var(--button-color);
                 width: 76px;
                 height: 32px;
                 cursor: pointer;

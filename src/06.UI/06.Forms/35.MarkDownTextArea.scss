@@ -1,11 +1,5 @@
 .app-component-markdowntextarea-field {
-	--markdown-background: #ffffff;
-	--markdown-foreground: #24292e;
-	--markdown-muted: #66706b;
-	--markdown-border: #d9dce3;
-	--markdown-hover: #eef1f0;
-	--markdown-accent: #293e35;
-	--markdown-accent-text: #ffffff;
+	--markdown-accent-text: var(--color-accent-contrast);
 
 	.markdown-composer {
 		width: 100%;
@@ -14,8 +8,8 @@
 		flex-wrap: nowrap;
 		background: var(--markdown-background);
 		color: var(--markdown-foreground);
-		border: 1px solid var(--markdown-border);
-		border-radius: 8px;
+		border: var(--border-width) solid var(--markdown-border);
+		border-radius: var(--radius-md);
 		box-sizing: border-box;
 		overflow: hidden;
 
@@ -74,7 +68,7 @@
 
 	.markdown-modes {
 		margin-left: auto;
-		border-left: 1px solid var(--markdown-border);
+		border-left: var(--border-width) solid var(--markdown-border);
 	}
 
 	.markdown-footer .app-component-button {
@@ -85,7 +79,7 @@
 		padding: 0;
 		margin: 0;
 		border: 0;
-		border-radius: 4px;
+		border-radius: var(--radius-xs);
 		background: transparent;
 		color: var(--markdown-muted);
 		box-shadow: none;
@@ -124,7 +118,7 @@
 		margin-left: 2px;
 		flex: 0 0 32px;
 		align-self: center;
-		border-radius: 6px;
+		border-radius: var(--radius-sm);
 		background: var(--markdown-accent);
 		color: var(--markdown-accent-text);
 
@@ -175,10 +169,10 @@
 	h2 { font-size: 19px; }
 	ul, ol { margin: 8px 0; padding-left: 24px; }
 	li { margin: 3px 0; }
-	blockquote { margin: 10px 0; padding: 4px 12px; border-left: 3px solid var(--markdown-border, #cdd3cf); }
-	code { padding: 2px 4px; border-radius: 3px; font-family: monospace; background: var(--markdown-hover, #eef1f0); }
-	pre { margin: 10px 0; padding: 12px; border-radius: 6px; overflow: auto; background: var(--markdown-hover, #eef1f0); white-space: pre; }
+	blockquote { margin: 10px 0; padding: 4px 12px; border-left: 3px solid var(--markdown-border); }
+	code { padding: 2px 4px; border-radius: var(--radius-xs); font-family: monospace; background: var(--markdown-hover); }
+	pre { margin: 10px 0; padding: 12px; border-radius: var(--radius-sm); overflow: auto; background: var(--markdown-hover); white-space: pre; }
 	pre code { padding: 0; background: transparent; }
-	a { color: var(--markdown-accent, #293e35); text-decoration: underline; }
-	hr { margin: 12px 0; border: 0; border-top: 1px solid var(--markdown-border, #cdd3cf); }
+	a { color: var(--markdown-accent); text-decoration: underline; }
+	hr { margin: 12px 0; border: 0; border-top: var(--border-width) solid var(--markdown-border); }
 }

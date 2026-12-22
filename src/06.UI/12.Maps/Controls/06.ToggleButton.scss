@@ -2,25 +2,25 @@
     
     &.-checked {
         
-        background: #1C274C;
+        background: var(--color-accent);
         [data-object-name="label"] {
-            color: white;
+            color: var(--color-text-inverse);
         }
         svg {
             path[fill=black],rect[fill=black] {
-                fill: #ffffff;
+                fill: var(--color-text-inverse);
             }
         }
     }
 
     &.ui-disabled {
-        background: #f2f2f2;
+        background: var(--button-bg-disabled);
         [data-object-name="label"] {
-            color: lightgray;
+            color: var(--button-color-disabled);
         }
         svg {
             path {
-                fill: lightgray;
+                fill: var(--button-color-disabled);
             }
         }
     }

@@ -9,11 +9,23 @@
     gap: 10px;
     
     font-style: normal;
-    font-weight: 600;
-    font-size: 14px;
-    line-height: 17px;
+    font-family: var(--font-family-base);
+    font-weight: var(--button-font-weight);
+    font-size: var(--button-font-size);
+    line-height: var(--line-height-base);
 
-    min-height: 32px;
+    min-height: var(--button-height);
+    padding: 0 var(--button-padding-x);
+    color: var(--button-color);
+    background: var(--button-bg);
+    border: var(--border-width) solid var(--button-border);
+    border-radius: var(--button-radius);
+    transition: background-color var(--duration-fast) var(--easing-standard), color var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard);
+
+    &:hover:not(:disabled):not(.ui-disabled) {
+        background: var(--button-bg-hover);
+        color: var(--button-color-hover);
+    }
 
     > .app-component-icon {
         &.app-component-shown {
@@ -24,13 +36,10 @@
         }
         align-items: center;
         justify-content: center;
-        width: 14px;
-        height: 14px;
-        svg {
-            path {
-                fill: inherit;
-            }
-        }
+        width: var(--button-icon-size);
+        height: var(--button-icon-size);
+        color: inherit;
+        @include icon-current-color();
     }
 
     > .app-component-textspan {
@@ -38,18 +47,19 @@
         font-weight: 600;
         font-size: 14px;
         line-height: 17px;
-        color: #ffffff;
+        color: inherit;
         &:empty {
             display: none;
         }
     }
 
     &.ui-disabled, &:disabled {
-        background: #C4C8D4;
-        border: 1px solid rgba(0, 0, 0, 0.05);
+        background: var(--button-bg-disabled);
+        color: var(--button-color-disabled);
+        border-color: var(--button-border);
         cursor: default;
         > .app-component-textspan {
-            color: #ffffff;
+            color: inherit;
         }
 
     }

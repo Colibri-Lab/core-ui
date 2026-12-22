@@ -8,7 +8,7 @@
         align-items: center;
         justify-content: flex-start;
 
-        background: #FFFFFF;
+        background: var(--field-bg);
     
         label {
             display: block;
@@ -34,8 +34,9 @@
                     vertical-align: middle;
                     display: inline-block;
 
-                    background: #FFFFFF;
-                    border: 1px solid #C4C8D4;
+                    background: var(--checkbox-bg);
+                    border: var(--border-width) solid var(--checkbox-border);
+                    transition: border var(--duration-fast) var(--easing-standard);
                     box-sizing: border-box;
                     border-radius: 30px;
                     margin-right: 10px;
@@ -48,7 +49,7 @@
             input:checked + span {
 
                 &:before {
-                    border: 5px solid #0095FF;
+                    border: 5px solid var(--radio-checked-bg);
                 }
 
             }
@@ -68,6 +69,6 @@
     }
 
     &.-focused input {
-        box-shadow: inset 0px 0px 3px #0095ff;
+        box-shadow: var(--field-shadow-focus);
     }
 }

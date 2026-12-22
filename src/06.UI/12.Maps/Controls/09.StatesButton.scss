@@ -9,9 +9,10 @@
     align-items: center;
     justify-content: flex-start;
     gap: 10px;
-    border-radius: 5px;
-    background: #D9D9D9;
-    box-shadow: 0px 0px 10px rgba(0,0,0,.4);
+    border-radius: var(--button-radius);
+    background: var(--button-bg);
+    color: var(--button-color);
+    box-shadow: var(--shadow-2);
     cursor: pointer;
 
     [data-object-name="icon"] {
@@ -19,7 +20,7 @@
         height: 20px;
         svg {
             path[fill="black"], rect[fill="black"] {
-                fill: #1C274C;
+                fill: var(--button-color);
             }
         }
     }

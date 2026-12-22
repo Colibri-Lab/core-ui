@@ -1,9 +1,10 @@
 .app-component-modeless-window {
     position: absolute !important;
-    box-shadow: 0 2px 7px 0 rgb(90 102 117 / 25%);
-    background-color: #FFFFFF;
-    border: 1px solid #D9DCE3;
-    border-radius: 10px;
+    @include elevation(3);
+    background-color: var(--window-bg);
+    color: var(--window-color);
+    border: var(--border-width) solid var(--window-border);
+    border-radius: var(--window-radius);
     max-height: 100%;
     overflow: hidden;
     padding: 0;
@@ -18,7 +19,7 @@
     .modeless-window-header-container {
         display: flex;
         justify-content: flex-start;
-        border-bottom: 1px solid #EAEBF1;
+        border-bottom: var(--border-width) solid var(--window-border);
 
         .modeless-window-header {
             display: flex;
@@ -49,8 +50,8 @@
                         height: 12px;
 
                         path {
-                            stroke: #14151A;
-                            fill: #14151A;
+                            stroke: var(--window-title-color);
+                            fill: var(--window-title-color);
                         }
                     }
 
@@ -65,8 +66,8 @@
     }
 
     .modeless-window-footer {
-        background: #F5F6FA;
-        border-top: 1px solid #D9DCE3;
+        background: var(--window-footer-bg);
+        border-top: var(--border-width) solid var(--window-border);
         display: flex;
         margin-top: auto;
         padding: 15px 20px;

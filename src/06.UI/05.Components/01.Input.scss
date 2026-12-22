@@ -1,10 +1,20 @@
 .app-input-component {
     width: 100%;
 
-    background: #FFFFFF;
-    border: 1px solid #D1D7E9;
+    background: var(--input-bg);
+    border: var(--border-width) solid var(--input-border);
     box-sizing: border-box;
-    border-radius: 3px;
+    min-height: var(--field-height);
+    border-radius: var(--input-radius);
+    transition: border-color var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard);
+
+    &:hover {
+        border-color: var(--field-border-hover);
+    }
+
+    &:focus-within {
+        @include focus-ring();
+    }
 
     &.app-component-shown {
         display: flex;
@@ -21,6 +31,7 @@
         width: 20px;
         height: 20px;
         padding: 0;
+        @include icon-tint(var(--input-icon));
         &.app-component-shown {
             display: block;
         }
@@ -48,10 +59,11 @@
 
     input {
         border: 0;
+        background: transparent;
         font-style: normal;
         font-weight: normal;
         line-height: 24px;
-        color: #435466;
+        color: var(--input-color);
         flex: 1 1 calc(100% - 40px);
         width: calc(100% - 40px);
         outline: none;
@@ -62,7 +74,7 @@
         line-height: 20px;
 
         &::placeholder {
-            color: #9DA5BE
+            color: var(--input-placeholder);
         }
 
         padding: 0 5px;

@@ -1,7 +1,9 @@
 .app-component-select {
   position: relative;
   height: 32px;
-  border: 1px solid #D9DCE3;
+  border: var(--border-width) solid var(--input-border);
+  border-radius: var(--input-radius);
+  transition: border-color var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard);
   padding: 0;
   [data-object-name="clear"] {
     z-index: 2;
@@ -33,16 +35,18 @@
     margin-left: 10px;
   }
   &.app-component-opened {
-    border-color: #0095FF;
+    @include focus-ring();
     [data-object-name="dropdown-handler"] {
       transform: rotate(0.75turn) !important;
     }
   }
   [data-object-name="dropdown"] {
     padding: 1px;
-    background-color: #FFFFFF;
-    border: 1px solid #D1D7E9;
-    border-radius: 3px;
+    background-color: var(--popup-bg);
+    color: var(--popup-color);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--popup-radius);
+    box-shadow: var(--popup-shadow);
     position: absolute;
     left: 0;
     top: 100%;
@@ -57,46 +61,46 @@
     }
 
     .app-component-list-group {
-      border-bottom: 1px solid #E0E3EA;
+      border-bottom: var(--border-width) solid var(--color-border-soft);
       &:last-child {
         border-bottom: unset;
       }
       &>span {
-        color: #9DA5BE;
+        color: var(--color-text-muted);
         font-size: 12px;
         padding: 5px 15px;
       }
       .app-ui-select-list-item-no-result {
-        color: #435466;
+        color: var(--color-text);
         font-size: 14px;
         padding: 5px 15px
       }
       .app-component-list-item {
-        color: #435466;
+        color: var(--color-text);
         font-size: 14px;
         padding: 5px 15px;
         &:hover {
-          background-color: #E4F4FF;
+          background-color: var(--popup-item-hover);
         }
         &.app-component-selected {
-          background-color: #4295FA;
-          color: #FFFFFF;
+          background-color: var(--popup-item-selected-bg);
+          color: var(--popup-item-selected-color);
         }
         &.ui-disabled {
-          color: #9DA5BE;
+          color: var(--color-text-disabled);
         }
       }
     }
   }
   [data-object-name="default-dropdown-options"] {
-    border-top: 1px solid #D1D7E9;
+    border-top: var(--border-width) solid var(--color-border);
     display: flex;
     height: 36px;
     align-items: center;
     padding-left: 15px;
-    color: #2B7ECE;
+    color: var(--color-link);
     [data-option-name] {
-      color: #2B7ECE;
+      color: var(--color-link);
       text-decoration: none;
       cursor: pointer;
       &:not(:last-child):after {

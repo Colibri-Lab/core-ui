@@ -3,13 +3,14 @@
     .app-progress-bar-container-component {
         height: 10px;
         width: 100%;
+        background: var(--progressbar-track);
         .app-progress-bar-progress-component {
             transition: width .5s;
             height: 100%;
             width: 0;
             min-width: 0;
             max-width: 100%;
-            background: #DEE0E4;
+            background: var(--progressbar-fill);
         }
     }
 }

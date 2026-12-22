@@ -20,16 +20,17 @@
         font-size: 16px;
         line-height: 18px;
         text-transform: uppercase;
-        color: #0074FF;
+        color: var(--pager-color);
 
         svg {
             path {
-                fill:  #0074FF;
+                fill: var(--pager-color);
             }
         }
 
         &.-selected, &:hover {
-            border: 1px solid #0074FF;
+            border: var(--border-width) solid var(--pager-color-active);
+            color: var(--pager-color-active);
         }
 
         &:disabled, &.-disabled {
@@ -37,10 +38,10 @@
             &:hover {
                 border: 1px solid transparent;
             }
-            color: #B5B2B2;
+            color: var(--color-text-disabled);
             svg {
                 path {
-                    fill: #B5B2B2;
+                    fill: var(--color-text-disabled);
                 }
             }
         }

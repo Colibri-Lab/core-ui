@@ -4,9 +4,9 @@
     height: 100%;
     min-height: 22px;
 
-    background: #FFFFFF;
-    border: 1px solid #EAEBF1;
-    border-radius: 3px;
+    background: var(--field-bg);
+    border: var(--border-width) solid var(--field-border);
+    border-radius: var(--field-radius);
     padding: 0px 5px;
     font-style: normal;
     font-weight: normal;
@@ -15,7 +15,7 @@
     outline: none;
 
     &.-invalid {
-        background: transparentize(#ED3545, .8);
+        background: var(--color-danger-soft);
     }
 
 }

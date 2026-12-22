@@ -8,16 +8,16 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(216, 229, 255, 0.541);
+    background: var(--dropzone-bg);
     >div {
         content: '';
         width: 50%;
         height: 200px;            
-        border: 1px dashed #778bff;
-        border-radius: 20px;
+        border: 1px dashed var(--dropzone-border);
+        border-radius: var(--dropzone-radius);
         font-size: 25px;
         font-weight: bold;
-        color: #778bff;
+        color: var(--dropzone-accent);
         display: flex;
         align-items: center;
         justify-content: center;

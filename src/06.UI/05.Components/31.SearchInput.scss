@@ -15,14 +15,14 @@
         width: 14px !important;
         height: 14px !important;
         cursor: pointer;
-        opacity: .5;
+        @include icon-tint(var(--input-icon));
     }
 
     
-    background: #FFFFFF;
-    border: 1px solid #D1D7E9;
+    background: var(--input-bg);
+    border: var(--border-width) solid var(--input-border);
     box-sizing: border-box;
-    border-radius: 3px;
+    border-radius: var(--input-radius);
     padding: 0px 12px;
 
 }

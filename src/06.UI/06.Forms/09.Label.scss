@@ -3,8 +3,8 @@
 
     [data-object-name$="-content"] > [data-object-name$="-container"] {
 
-        background: #FFFFFF;
-        border-radius: 3px;
+        background: var(--field-bg);
+        border-radius: var(--field-radius);
         overflow: hidden;
         
         span {

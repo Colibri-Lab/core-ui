@@ -3,8 +3,8 @@
 
     [data-object-name$="-content"] > [data-object-name$="-container"] {
 
-        background: #FFFFFF;
-        border-radius: 3px;
+        background: var(--field-bg);
+        border-radius: var(--field-radius);
         overflow: hidden;
 
         >div {
@@ -24,7 +24,7 @@
             }
 
             a {
-                color: #0076E0;
+                color: var(--color-link);
             }
         }
 
@@ -34,10 +34,10 @@
         [data-object-name$="-content"] > [data-object-name$="-container"] {
             >div {
                 span {
-                    color: #000000;
+                    color: var(--color-text);
                 }
 
-                background: transparentize(#00B333, 0.9);
+                background: var(--color-success-soft);
             }
         }
     }

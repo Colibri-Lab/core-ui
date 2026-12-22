@@ -80,6 +80,7 @@ Colibri.App = class extends Colibri.Events.Dispatcher {
         this.RegisterEvent('DocumentChanged', false, 'When document changed'); 
         this.RegisterEvent('ApplicationReady', false, 'Application is ready for use');
         this.RegisterEvent('ApplicationInitialized', false, 'When application is initialized completetly with modules');
+        this.RegisterEvent('ThemeChanged', false, 'When the interface theme (light/dark) is changed');
         this.RegisterEvent('UserAuthorized', false, 'User is logged'); 
         this.RegisterEvent('UserUnauthorized', false, 'User is unlogged');
         this.RegisterEvent('DocumentShown', false, 'Document shown');
@@ -318,9 +319,27 @@ Colibri.App = class extends Colibri.Events.Dispatcher {
      * @param {string} theme - The theme to set.
      */
     SetTheme(theme) {
+        const old = this.theme;
         document.body.classList.remove('prefer-dark');
         document.body.classList.remove('prefer-light');
         document.body.classList.add('prefer-' + theme);
+        if (old !== theme) {
+            this.Dispatch('ThemeChanged', {theme: theme, old: old});
+        }
+    }
+
+    /**
+     * Current interface theme: 'dark', 'light' or null when it is not set yet.
+     * @type {string|null}
+     */
+    get theme() {
+        if (document.body.classList.contains('prefer-dark')) {
+            return 'dark';
+        }
+        if (document.body.classList.contains('prefer-light')) {
+            return 'light';
+        }
+        return null;
     }
 
     /**

@@ -1,5 +1,6 @@
-$focus-shadow: 0px 0px 0px rgba(0, 0, 0, .2);
-$scrollbar-size: 7px;
-$scrollbar-track-color: #fff;
-$scrollbar-thumb-color: #b5b5b5;
-$scrollbar-thumb-hover-color: #909090; 
+// Legacy Sass names kept for compatibility. Values are taken from the theme variables (see .0.tokens.scss).
+$focus-shadow: var(--focus-ring);
+$scrollbar-size: var(--scrollbar-size);
+$scrollbar-track-color: var(--scrollbar-track);
+$scrollbar-thumb-color: var(--scrollbar-thumb);
+$scrollbar-thumb-hover-color: var(--scrollbar-thumb-hover);

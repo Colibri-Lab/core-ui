@@ -28,8 +28,8 @@
         align-items: stretch;
         justify-content: flex-start;
 
-        background: white;
-        border-bottom: 1px solid #C4C8D4;
+        background: var(--color-surface);
+        border-bottom: var(--border-width) solid var(--tabs-border);
         overflow: hidden;
 
 
@@ -43,7 +43,7 @@
 
         &:focus {
             >.app-component-button {
-                text-shadow: 0px 0px 0px #00000075;
+                box-shadow: var(--focus-ring);
             }
         }
 
@@ -56,7 +56,7 @@
             font-weight: 600;
             font-size: 14px;
             line-height: 140%;
-            color: #2F323A;
+            color: var(--tabs-color);
             margin: 0px 4px;
             padding: 8px 4px;
 
@@ -70,18 +70,18 @@
             }
 
             &.tab-selected {
-                border-bottom: 2px solid #0076E0;
-                color: #0076E0;
+                border-bottom: 2px solid var(--tabs-indicator);
+                color: var(--tabs-color-active);
             }
 
             &.-error {
-                border-bottom: 2px solid #C90000;
-                color: #C90000;
+                border-bottom: 2px solid var(--color-danger);
+                color: var(--color-danger);
             }
 
             &.ui-disabled {
                 border-bottom: 2px solid transparent;
-                color: #c0c0c0;
+                color: var(--color-text-disabled);
             }
 
         }
