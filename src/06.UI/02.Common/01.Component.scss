@@ -86,24 +86,23 @@
         &.-selected {
             .app-component-icon {
                 background: var(--color-accent-soft);
+                @include icon-tint(var(--color-accent));
             }
         }
         
+        // Colibri.UI.ContextMenuIcon draws its dots with fill="black": tint them from the theme.
         .app-component-icon {
             width: 17px;
             height: 32px;
             background: transparent;
             border-radius: 2px;
+            @include icon-tint(var(--color-text-muted));
             &.app-component-shown {
                 display: block;
             }
             &:hover {
                 background: var(--color-accent-soft);
-                svg {
-                    circle {
-                        fill: var(--color-accent-contrast);
-                    }
-                }
+                @include icon-tint(var(--color-accent));
             }
         }
     }
