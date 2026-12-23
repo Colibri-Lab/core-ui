@@ -31,7 +31,7 @@ Colibri.UI.ImageViewWindow = class extends Colibri.UI.Window {
      * @param {string} title title of window
      */
     constructor(name, container, title) {
-        super(name, container, '<div><div class="content-container"><div class="text-description-before"></div><img class="image-container" src="#" alt="#"></img><div class="text-description-after"></div></div><div class="buttons-container"><button class="app-component-image-view-window-close-button">Закрыть</button></div></div>', title);
+        super(name, container, '<div><div class="content-container"><div class="text-description-before"></div><img class="image-container" src="#" alt="#"></img><div class="text-description-after"></div></div><div class="buttons-container"><button class="app-component-image-view-window-close-button">#{ui-imageviewwindow-close}</button></div></div>', title);
         this.AddClass('app-component-image-view-window');
 
         this._img = this._element.querySelector('.image-container');
