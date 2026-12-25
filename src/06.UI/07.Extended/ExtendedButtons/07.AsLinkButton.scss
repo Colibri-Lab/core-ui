@@ -2,6 +2,7 @@
 
 .app-aslink-button-component {
 
+    @include tokens((button-bg-hover: transparent, button-color-hover: var(--button-link-color)));
     background: transparent;
     border: 0px;
     border-radius: 0px;
@@ -15,6 +16,7 @@
     }
 
     &.-error {
+        @include tokens((button-color-hover: var(--color-danger)));
         color: var(--color-danger);
         .app-component-textspan {
             color: inherit;
